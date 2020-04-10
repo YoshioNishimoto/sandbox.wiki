@@ -143,6 +143,16 @@ mf.kernel()
 
 思ったよりも長くなってしまったので、出力ファイルに関しては別ページにします。
 
+## 演習問題
+
+H<sub>2</sub>O（H-O距離が1.0 Angstrom、H-O-Hが120度）のHF/cc-pVDZ、HF/cc-pVTZ、HF/cc-pVQZのエネルギーを計算してみましょう。計算時間を比較してみると良いかもしれません。
+
+| 基底関数 | エネルギー（hartree)| 計算時間（秒）|
+| ------- | ----------------- | ------------ |
+| cc-pVDZ | -76.0142704701529 | 0.046        |
+| cc-pVTZ | -76.0448154851462 | 0.085        |
+| cc-pVQZ | -76.0525392908608 | 0.879        |
+
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_i
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\chi_\mu
 [f3]: http://chart.apis.google.com/chart?cht=tx&chl={\displaystyle\psi_i=\sum_\mu{\chi}_{\mu}C_{{\mu}i}}
