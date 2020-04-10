@@ -1,5 +1,5 @@
 - Home
   - PySCF Tutorial
-    - [00_introduction](../00_introduction)
-    - [01_sp_input](../01_sp_input)
-    - [02_sp_output](../02_sp_output)
+    - [00_introduction](../wiki/00_introduction)
+    - [01_sp_input](../wiki/01_sp_input)
+    - [02_sp_output](../wiki/02_sp_output)
