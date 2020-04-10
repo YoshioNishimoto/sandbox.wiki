@@ -1,0 +1,269 @@
+# 一点計算（出力ファイル）
+
+入力ファイルからの続きです。
+次の入力ファイルでの計算が正しくできたことを前提にしています。
+
+```python
+from pyscf import gto, scf 
+mol = gto.M(atom='H 0 0 0; H 0 0 1.2', basis='ccpvdz')
+mf = scf.RHF(mol)
+mf.kernel()
+```
+
+`converged SCF energy = -1.06111199785749`が得られているかと思います。
+これが、いわゆる「エネルギー」です。
+ちなみに、単位はハートリー（原子単位）となっています。
+基本的にはこのエネルギーをそのまま報告（グループでのゼミ、学会、論文において）することは少ないです。
+いくつかの構造のエネルギー差を計算して、単位を変換してから報告することが多いです。
+
+ですが、エネルギーだけ得られても何も分かりません。
+もっとたくさんの情報を得てみます。
+
+```python
+from pyscf import gto, scf 
+mol = gto.M(atom='H 0 0 0; H 0 0 1.2', basis='ccpvdz', verbose=4)
+mf = scf.RHF(mol)
+mf.kernel()
+```
+
+二行目に、とりあえず`verbose=4`を追加してみました。
+これを実行すると、66行ぐらいのアウトプットになるかと思います。
+
+```python
+  1 #INFO: **** input file is /data/home/nisimoto/lib/pyscf/test/test/verbose4.py ****
+  2 from pyscf import gto, scf, mp
+  3 mol = gto.M(atom="H 0 0 0; H 0 0 1.2", basis="ccpvdz", verbose=4)
+  4 mf = scf.RHF(mol)
+  5 mf.kernel()
+  6 #INFO: ******************** input file end ********************
+  7 
+  8 
+  9 System: uname_result(system='Linux', node='yn1.fukui.kyoto-u.ac.jp', release='3.10.0-957.1.3.el7.x86_64', version='#1 SMP Thu Nov 29 14:49:43 UTC 2018',     machine='x86_64', processor='x86_64')  Threads 6
+ 10 Python 3.6.8 (default, Aug 10 2019, 06:54:07)
+ 11 [GCC 4.8.5 20150623 (Red Hat 4.8.5-36)]
+ 12 numpy 1.12.1  scipy 0.18.1
+ 13 Date: Fri Apr 10 16:31:55 2020
+ 14 PySCF version 1.7.1
+ 15 PySCF path  /usr/local/lib64/python3.6/site-packages/pyscf
+ 16 
+ 17 [CONFIG] conf_file None
+ 18 [INPUT] verbose = 4
+ 19 [INPUT] num. atoms = 2
+ 20 [INPUT] num. electrons = 2
+ 21 [INPUT] charge = 0
+ 22 [INPUT] spin (= nelec alpha-beta = 2S) = 0
+ 23 [INPUT] symmetry False subgroup None
+ 24 [INPUT] Mole.unit = angstrom
+ 25 [INPUT]  1 H      0.000000000000   0.000000000000   0.000000000000 AA    0.000000000000   0.000000000000   0.000000000000 Bohr
+ 26 [INPUT]  2 H      0.000000000000   0.000000000000   1.200000000000 AA    0.000000000000   0.000000000000   2.267671349478 Bohr
+ 27 
+ 28 nuclear repulsion = 0.4409810091
+ 29 number of shells = 6
+ 30 number of NR pGTOs = 14
+ 31 number of NR cGTOs = 10
+ 32 basis = ccpvdz
+ 33 ecp = {}
+ 34 CPU time:         0.41
+ 35 
+ 36 
+ 37 ******** <class 'pyscf.scf.hf.RHF'> ********
+ 38 method = RHF
+ 39 initial guess = minao
+ 40 damping factor = 0
+ 41 level_shift factor = 0
+ 42 DIIS = <class 'pyscf.scf.diis.CDIIS'>
+ 43 diis_start_cycle = 1
+ 44 diis_space = 8
+ 45 SCF conv_tol = 1e-09
+ 46 SCF conv_tol_grad = None
+ 47 SCF max_cycles = 50
+ 48 direct_scf = True
+ 49 direct_scf_tol = 1e-13
+ 50 chkfile to save SCF result = /data/home/nisimoto/lib/pyscf/test/test/tmp9t4rz7tj
+ 51 max_memory 4000 MB (current use 45 MB)
+ 52 Set gradient conv threshold to 3.16228e-05
+ 53 init E= -0.723311777193342
+ 54   HOMO = -0.384475369076883  LUMO = 0.0412923973727384
+ 55 cycle= 1 E= -1.06041428904839  delta_E= -0.337  |g|= 0.0437  |ddm|= 0.657
+ 56   HOMO = -0.489119550273032  LUMO = 0.0965414834755516
+ 57 cycle= 2 E= -1.06109707888331  delta_E= -0.000683  |g|= 0.00632  |ddm|= 0.027
+ 58   HOMO = -0.485303877789622  LUMO = 0.100214479170792
+ 59 cycle= 3 E= -1.06111199673962  delta_E= -1.49e-05  |g|= 4.67e-05  |ddm|= 0.0048
+ 60   HOMO = -0.485252323944246  LUMO = 0.100245919708501
+ 61 cycle= 4 E= -1.06111199785719  delta_E= -1.12e-09  |g|= 7.28e-07  |ddm|= 7.37e-05
+ 62   HOMO = -0.485256027853135  LUMO = 0.100245669077032
+ 63 cycle= 5 E= -1.06111199785749  delta_E= -2.99e-13  |g|= 4.36e-12  |ddm|= 1.23e-06
+ 64   HOMO = -0.485256027850804  LUMO = 0.100245669075863
+ 65 Extra cycle  E= -1.06111199785749  delta_E=    0  |g|= 8.01e-13  |ddm|= 5.91e-12
+ 66 converged SCF energy = -1.06111199785749
+```
+
+やや（書く方は）面倒ですが、それぞれ説明していきたいと思います。
+
+## 1行目から6行目
+
+これは説明の必要もないでしょう。
+入力ファイルの内容をリピートしています。
+
+## 9行目から15行目
+
+これはシステムや用いているPySCFの設定等を表示しています。
+まぁ、この辺りはどちらかと言えば開発者用の情報で、ここで説明する必要もないかと思います。
+
+## 17行目から26行目
+
+ここは、`gto.M`を用いて入力した分子の情報を分析し、出力してくれています。
+25行目・26行目でH<sub>2</sub>を入力したことが明らかではないでしょうか。
+ちなみに、`AA`はオングストロームを意味しています。
+あとは、
+`verbose=4`としたオプションが18行目に反映されていることが確認できるかと思います。
+そして、原子の数（19行目）、電子の数（20行目）、電荷の数（21行目）、スピンの数（22行目）を内部で計算して表示してくれています。
+最初はこれらの情報が自分の意図しているものと合っているか、毎回確認する方が無難です。
+これらのセッティングが異なる場合には、エネルギーを比較することはできません。
+このため、異なる組成の分子でエネルギーを比較することも、基本的にはありません。
+
+ちなみに、例えばOH<sup>-</sup>を計算したいとかだったら、
+```python
+mol = gto.M(atom="O 0 0 0; H 0 0 1.2", basis="ccpvdz", verbose=4, charge=-1)
+```
+と、露わに`charge=-1`と電荷の数を指定する必要があります。
+電子の数が一つ増えます。
+一方OHラジカル（二重項; doublet）だったら、
+```python
+mol = gto.M(atom="O 0 0 0; H 0 0 1.2", basis="ccpvdz", verbose=4, spin=1)
+```
+と、スピンの数（α電子とβ電子の差）を`spin=1`と入力します。
+ちなみに、この場合はrestricted open-shellのHartree--Fockを計算することになりますが、詳細までは書きません。
+
+## 28行目
+
+核間反発（nuclear repulsion）のエネルギーを出力しています。
+原子単位でのエネルギーです。
+量子化学計算と言えど、この項は古典論での計算を行っています。
+
+![f1]
+
+*Z*<sub>*A*</sub>は原子*A*の核電荷、*R*<sub>*AB*</sub>は原子*A*と*B*の距離です。
+電卓で計算してみましょう。
+
+## 29行目から33行目
+
+ここでは基底関数に関する情報を示しています。
+基底関数の導入的な記述は、Szabo: Sec.3.6をご参照ください。
+より詳しい情報は`verbose=5`にすると用いた基底関数（cc-pVDZ）についての情報を出力してくれます。
+```
+[INPUT] ---------------- BASIS SET ---------------- 
+[INPUT] l, kappa, [nprim/nctr], expnt,             c_1 c_2 ... 
+[INPUT] H
+[INPUT] 0    0    [3    /1   ]  13.01             0.019685
+                                1.962             0.137977
+                                0.4446            0.478148
+[INPUT] 0    0    [1    /1   ]  0.122                1
+[INPUT] 1    0    [1    /1   ]  0.727                1
+```
+とは言え、基底関数の勉強をしないと理解しづらいです。
+ここではs軌道が2つ、p軌道が1つ（1セット）、それぞれのH原子に乗っていると考えてください。
+すると、殻の数（number of shells）は合計で6つになります。
+
+30行目・31行目の"pGTOs"と"cGTOs"は、それぞれ"primitive Gaussian-type orbitals"と"contracted Gaussian-type orbitals"の意味です（NRはnon-relativistic?）。
+基底「関数」というのは、ガウス関数というわけです。
+で、pGTOsとcGTOsの計算の仕方ですが、まずcGTOsから書きます。
+それぞれのH原子には、s軌道が2つ、p軌道が1つと書きました。
+s軌道は方向依存性がないので、s軌道2つは2つの原子軌道に相当します。
+一方でp軌道は*x*、*y*、*z*の方向性を持つため、p軌道1つ（1セット）は、3つの原子軌道に相当します。
+なので、一つの原子には5つの原子軌道が載っているため、合計でcGTOsは10となります。
+
+一方でpGTOsは、用いているガウス関数の合計です。
+上の表より、一つ目のs軌道（l = 0）は3つのガウス関数（expnt = 13.01, 1.962, 0.446）を用いており、2つめのs軌道は1つのガウス関数（expnt = 0.122）を用いています。
+s軌道のpGTOsは4です。
+p軌道に関しては、これも一つのガウス関数を用いていますが、やはり*x*、*y*、*z*方向があるため、p軌道のpGTOsは3です。
+なので、一つの原子には7つのpGTOsが載っているため、合計でpGTOsは14となります。
+
+数え方はあまり重要ではありませんが、エネルギーを比較する際は基底関数の数（cGTOsで数えることが多いと思います）が一致していることを確認しましょう。
+
+32行目は基底関数の名前を表示しています。
+33行目は、ECP (effective core potential)です。
+内殻電子を有効ポテンシャルで置き換えた計算を行うときに用いられます（例えば重原子･･･内殻電子は化学反応にあまり寄与しないため）。
+
+## 38行目から52行目
+
+具体的に行うHartree--Fock計算の詳細です。
+全て説明できるわけではありません、マニュアルに書いてあるものもありますので、ある程度重要そうな行・語句をご紹介します。
+
+### method = RHF
+
+restricted Hartree--Fock（制限HF）を行うという宣言です。
+これは、α軌道とβ軌道で同じ空間軌道を用いるという意味です。
+一方で、unrestricted（非制限HF）では、別の空間軌道を用いる計算で、スピンがある場合に用いられることがで多いです。
+restricted open-shell HFというのが存在しており、スピン汚染がないメリットがありますが、SCFの収束（後述予定）がしづらいといわれています。
+Szabo: Sec.2.5.3をご参照ください。
+
+### initial guess
+
+SCFの初期推測（初期軌道）のことです。
+以前行った計算を再度行うという場合に、`init_guess`というオプションを使うと便利です。
+例えばこんな感じ。
+
+```python
+from pyscf import gto, scf, mp
+mol = gto.M(atom="H 0 0 0; H 0 0 1.2", basis="ccpvdz", verbose=4)
+mf = scf.RHF(mol)
+mf.chkfile = "h2.chk"
+mf.kernel()
+
+mol = gto.M(atom="H 0 0 0; H 0 0 1.205", basis="ccpvdz", verbose=4)
+mf = scf.RHF(mol)
+mf.chkfile = "h2.chk"
+mf.init_guess = "chkfile"
+mf.kernel()
+```
+
+なんかエラーメッセージが出ましたが･･･。
+initial guessを用いると、143行目のdelta_Eが、用いない場合に比べて小さくなっているはずです。
+他にもいろいろ方法がありますので、`examples/scf/14-restart.py`をご参考ください。
+
+### DIIS
+
+[direct inversion in the iterative subspace](https://ja.wikipedia.org/wiki/DIIS)です。
+SCFを収束させるのは思ったよりも難しく、単純に繰り返し計算をするだけでは大抵収束しません。
+そのため、DIISという方法を用いてSCFの収束をしやすく（速く）しています。
+
+### direct SCF
+
+二電子積分の計算に関連しています。
+direct SCFは、SCFのサイクルごとに二電子積分を計算しています。
+direct SCFでない場合は、最初に二電子積分を計算し、メモリ上やディスク上に保存し、SCF中では二電子積分を計算することなくFock行列を計算していきます。
+計算効率的には後者が優れていますが、中程度の分子でもメモリ・ディスクがたくさん必要になる（4乗に比例して大きくなります）ので、最近はdirect SCFが主流です。
+
+## 53行目から65行目
+
+これがself-consistent cycle (SCF)の計算で、（広義の）Hartre--Fockの計算そのものです。
+詳細はSzabo: Sec. 3.4.6に書いてあります。
+Hartree--Fock計算は、例えば二次方程式みたいに解析的な答えがあるわけではありませんし、
+複雑な計算を一度行えば答えが得られるわけでもありません。
+Hartree--Fock方程式が非線形な方程式であるため、繰り返し計算を通じて方程式を解きます（答えが得られない場合もあります）。
+
+- `E`:そのサイクルでのエネルギー
+- `delta_E`: 前のサイクルとのエネルギー差
+- `|g|`: 電子状態の（？）勾配ノルム
+- `|ddm|`:分かりません。前のサイクルとの密度行列差？
+- `HOMO`:HOMOのエネルギーレベル（単位はおそらく原子単位）
+- `LUMO`:LUMOのエネルギーレベル
+
+最終的に、`delta_E`が`SCF conv_tol = 1e-09`より小さくなると、「SCFが収束した」と表現し、エネルギーが決まります。
+収束しない場合は、収束するまであの手この手を尽くすか、分子構造を見直すか、諦めて「SCFが収束しませんでした」と報告します。
+
+## 66行目
+
+ここまで計算して、やっとエネルギーを得られます。
+この一行･･･倍精度の数字一つを得るために、Szabo先生の教科書約230ページ分（英語版）を勉強して、膨大なプログラムを記述する必要があるというわけですね。
+その辺りを全て省略して、PySCFというプログラムを用いてエネルギー計算をしました。
+
+---
+
+以上がPySCFを用いたHartree--Fockの出力ファイルの説明になります。
+何か適当な分子を作成し、計算してみましょう。
+例えばH<sub>2</sub>で距離を0.5から5.0ぐらいまで変化（0.05刻み）させてみるとか。
+ちなみに、HF/cc-pVDZだと0.75 Angstromに極小点が見つかります。
+
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\displaystyle{E}_\mathrm{nuc}=\sum_{A>B}\frac{Z_{A}Z_{B}}{R_{AB}}
