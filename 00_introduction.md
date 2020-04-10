@@ -1,6 +1,6 @@
 # 導入
 
-ここでは、[PySCF](https://github.com/pyscf/pyscf)という量子化学計算パッケージについて、量子化学計算を始めたばかりでも理解できるような内容で説明していきたいと思います。
+ここでは、[PySCF](https://github.com/pyscf/pyscf) (Python-based Simulations of Chemistry Framework)という量子化学計算パッケージについて、量子化学計算を始めたばかりでも理解できるような内容で説明していきたいと思います。
 よりPySCFについて勉強したい方は、PySCFについての[総説（review）](https://onlinelibrary.wiley.com/doi/abs/10.1002/wcms.1340)をご参照ください。
 と言っても、どちらかというと理論開発プラットフォームとしての面に着目しているため、必要な前提知識が多く、やや難易度が高いかもしれません。
 
