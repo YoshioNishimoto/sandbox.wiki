@@ -1,5 +1,6 @@
 - Home
   - PySCF Tutorial
-    - [00_introduction](../wiki/00_introduction)
-    - [01_sp_input](../wiki/01_sp_input)
-    - [02_sp_output](../wiki/02_sp_output)
+    - [00 導入](../wiki/00_introduction)
+    - [01 一点計算1](../wiki/01_sp_input)
+    - [02 一点計算2](../wiki/02_sp_output)
+    - [03 構造最適化](../wiki/03_geomopt)
