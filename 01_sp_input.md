@@ -20,7 +20,7 @@ RHF（restricted Hartree--Fock）という手法とcc-pVDZという基底関数�
 Hartree--Fock法についての詳細はSzabo: Chapter 3等をご参照ください。
 現代ではHartree--Fock法の結果をそのまま論文等で報告することは稀ですが、
 電子相関を考える際のベースとなる手法です。
-それ以上に密度汎関数理論（density functional theory）を用いた論文の方が主流ですが。
+それ以上に[密度汎関数理論（density functional theory）](04_dft)を用いた論文の方が主流ですが。
 
 ところで、
 
