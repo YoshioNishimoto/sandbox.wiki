@@ -1,5 +1,11 @@
 Welcome to the sandbox wiki!
 
+- PySCF Tutorial
+  - [00 導入](../wiki/00_introduction)
+  - [01 一点計算1](../wiki/01_sp_input)
+  - [02 一点計算2](../wiki/02_sp_output)
+  - [03 構造最適化](../wiki/03_geomopt)
+
 [page1へのリンク](https://github.com/YoshioNishimoto/sandbox/wiki/page1)
 
 相対パスの設定が謎
