@@ -166,4 +166,4 @@ H<sub>2</sub>O（H-O距離が1.0 Angstrom、H-O-Hが120度）のHF/cc-pVDZ、HF/
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_i
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\chi_\mu
 [f3]: http://chart.apis.google.com/chart?cht=tx&chl={\displaystyle\psi_i=\sum_\mu{\chi}_{\mu}C_{{\mu}i}}
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl={\displaystyleC_{{\mu}i}}
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl={\displaystyle{C}_{{\mu}i}}
