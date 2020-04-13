@@ -45,7 +45,7 @@ from pyscf import gto, scf
 mol = gto.M(atom='H 0 0 0; H 0 0 1.2', basis='ccpvdz')
 mf = scf.RHF(mol)
 mf.kernel()
-[nisimoto@yn1 test]$ python3 test.py 
+[nisimoto@yn1 test]$ python3 sp.py 
 converged SCF energy = -1.06111199785749
 ```
 
@@ -109,12 +109,13 @@ atomやbasisも同様です。
 現実には、手元の計算リソースで用いることができる最大の基底関数を用いて研究を行っていく必要があります。
 ある程度妥協は必要ですが。
 
-現在は`basis='ccpvdz'`としており、cc-pVDZという基底関数を用いて計算しています。
+現在は`basis='ccpvdz'`としており、cc-pVDZ (correlation consistent polarized valence double zeta)という基底関数を用いて計算しています。
 当面はcc-pVDZ（`ccpvdz`）、6-31G(d)/6-31G*（`6-31g(d)`）、STO-3G（`sto-3g`）あたりを用いれば良いと思います。
 上に挙げた順に、用いる関数の数が減っていきます。
 指定できる基底関数の数は非常に多く、到底ここでご紹介できるものではありません。
 他の選択に興味があれば、[EMSL](https://www.basissetexchange.org/)等をご参照ください。
-時間があれば、`basis=ccpvtz`、`basis=ccpvqz`を試してみるとか（計算時間が増えるので注意）。
+また、どの角運動量の関数を用いているか等も勉強しておくべきです（Frank Jensen: Introduction to Computational Chemistryの5章が分かりやすいのですが･･･）。
+あとは時間があれば、`basis='ccpvtz'`、`basis='ccpvqz'`を試してみるとか（計算時間が増えるので注意）。
 
 ## mf = scf.RHF(mol)
 
@@ -158,6 +159,8 @@ H<sub>2</sub>O（H-O距離が1.0 Angstrom、H-O-Hが120度）のHF/cc-pVDZ、HF/
 | cc-pVDZ | -76.0142704701529 | 0.046        |
 | cc-pVTZ | -76.0448154851462 | 0.085        |
 | cc-pVQZ | -76.0525392908608 | 0.879        |
+
+基底関数の大きさとしては、cc-pVDZ < cc-pVTZ < cc-pVQZです。
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_i
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\chi_\mu
