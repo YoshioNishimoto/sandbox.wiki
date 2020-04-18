@@ -1,7 +1,7 @@
-- Home
-  - PySCF Tutorial
-    - [00 導入](../wiki/00_introduction)
-    - [01 一点計算1](../wiki/01_sp_input)
-    - [02 一点計算2](../wiki/02_sp_output)
-    - [03 構造最適化](../wiki/03_geomopt)
-    - [04 密度汎関数理論](../wiki/04_dft)
+- PySCF Tutorial
+  - [00 導入](../wiki/00_introduction)
+  - [01 一点計算1](../wiki/01_sp_input)
+  - [02 一点計算2](../wiki/02_sp_output)
+  - [03 構造最適化](../wiki/03_geomopt)
+  - [04 密度汎関数理論](../wiki/04_dft)
+  - [05 分子軌道の可視化](../wiki/05_MO_visualization)
