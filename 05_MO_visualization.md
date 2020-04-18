@@ -17,6 +17,10 @@
 可視化ソフトウェア（[VMD](https://www.ks.uiuc.edu/Research/vmd/)や[Avogadro](https://avogadro.cc/)など）はインストール済みとします。
 私は[Chemcraft](https://www.chemcraftprog.com/)を用いています。
 
+HOMO: <img src="https://pbs.twimg.com/media/EV5IDfdUcAADWOY.png" width="128">
+
+LUMO: <img src="https://pbs.twimg.com/media/EV5IEVPVcAAc2ag.png" width="128">
+
 まずはエチレンを(R)HF/6-31G(d)レベルで構造最適化してみてください。
 エネルギーは-78.0313607728 hartreeぐらい（数値誤差や収束判定により多少の誤差が出ます）になると思われますので、正しいか確認してください。
 きちんと考えているとおりの構造になるでしょうか。
@@ -82,7 +86,7 @@ ethylene_HOMO.cube  ethylene_LUMO.cube  MO.out  MO.py
 cc-pVDZを用いた場合には、先ほどと同じように8番目と9番目の軌道で良いかもしれません。
 一方、aug-cc-pVDZの場合は、どのあたりまで軌道をチェックする必要があるでしょうか。
 - 同様に、HF/6-31G(d)かHF/cc-pVDZレベルで1,3-butadiene (C<sub>4</sub>H<sub>6</sub>)と1,3,5-hexatriene (C<sub>6</sub>H<sub>8</sub>)のπ軌道とπ*軌道をプロットしてみましょう。
-すべてE体？で良いです。
+すべてE体？（ジグザグ）で良いです。
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_i
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\chi_\mu
