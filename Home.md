@@ -7,6 +7,7 @@ Welcome to the sandbox wiki!
   - [03 構造最適化](../wiki/03_geomopt)
   - [04 密度汎関数理論](../wiki/04_dft)
   - [05 分子軌道の可視化](../wiki/05_MO_visualization)
+  - [06 開殻系の計算](../wiki/06_open-shell)
 
 [page1へのリンク](https://github.com/YoshioNishimoto/sandbox/wiki/page1)
 
