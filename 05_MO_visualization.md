@@ -94,6 +94,28 @@ ethylene_HOMO.cube  ethylene_LUMO.cube  MO.out  MO.py
 量子化学計算ソフトウェアと可視化ソフトウェアの組み合わせによっては、
 わざわざcubeファイルを作成することなく、出力ファイルを可視化ソフトウェアに読み込ませるだけで軌道を可視化させられます。
 PySCFでも、[マニュアル](https://sunqm.github.io/pyscf/tools.html)に書いてあるとおりMOLDEN用のファイルを作成するとできます。
+```pyscf
+  1 from pyscf import gto, scf
+  2 from pyscf.tools import molden
+  3 
+  4 mol = gto.M(verbose=4,
+  5             atom= [["C",( 6.00888796e-13,-5.21236125e-14,-1.27727822e+00)],
+  6                    ["C",(-5.73985844e-13, 1.59017062e-14, 1.21246132e+00)],
+  7                    ["H",(-2.61455155e-13, 1.72747100e+00,-2.34915037e+00)],
+  8                    ["H",(-6.70150000e-14,-1.72747100e+00,-2.34915037e+00)],
+  9                    ["H",( 2.48003679e-13, 1.72747100e+00, 2.28433346e+00)],
+ 10                    ["H",( 5.35635242e-14,-1.72747100e+00, 2.28433346e+00)]],
+ 11             basis="6-31G(d)",unit="Bohr")
+ 12 mf = scf.RHF(mol)
+ 13 mf.kernel()
+ 14 
+ 15 with open('C2H4mo.molden', 'w') as f1:
+ 16   molden.header(mol, f1)
+ 17   molden.orbital_coeff(mol, f1, mf.mo_coeff, ene=mf.mo_energy, occ=mf.mo_occ)
+```
+2行目でmoldenを出力する関数を読み込んでいます。
+15から17行目で「C2H4mo.molden」というものを出力してくれます。
+これを[MOLDEN](http://cheminf.cmbi.ru.nl/molden/)やAvogadroで読み込み、可視化することができます（ZoomでK先生が実演してくれました）。
 
 ## 演習問題
 
