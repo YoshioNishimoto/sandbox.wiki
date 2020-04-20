@@ -41,31 +41,30 @@ LUMO: <img src="https://pbs.twimg.com/media/EV5IEVPVcAAc2ag.png" width="128">
 
 ```python
   1 from pyscf import gto, scf
-  2 from pyscf.geomopt.berny_solver import optimize
-  3 from pyscf.tools import cubegen
-  4 
-  5 mol = gto.M(verbose=4,
-  6             atom= [["C",( 6.00888796e-13,-5.21236125e-14,-1.27727822e+00)],
-  7                    ["C",(-5.73985844e-13, 1.59017062e-14, 1.21246132e+00)],
-  8                    ["H",(-2.61455155e-13, 1.72747100e+00,-2.34915037e+00)],
-  9                    ["H",(-6.70150000e-14,-1.72747100e+00,-2.34915037e+00)],
- 10                    ["H",( 2.48003679e-13, 1.72747100e+00, 2.28433346e+00)],
- 11                    ["H",( 5.35635242e-14,-1.72747100e+00, 2.28433346e+00)]],
- 12             basis="6-31G(d)",unit="Bohr")
- 13 mf = scf.RHF(mol)
- 14 mf.kernel()
- 15 
- 16 # print(mf.mo_coeff)
- 17 
- 18 cubegen.orbital(mol, 'ethylene_HOMO.cube', mf.mo_coeff[:,7]) # 8th orbital
- 19 cubegen.orbital(mol, 'ethylene_LUMO.cube', mf.mo_coeff[:,8]) # 9th orbital
+  2 from pyscf.tools import cubegen
+  3 
+  4 mol = gto.M(verbose=4,
+  5             atom= [["C",( 6.00888796e-13,-5.21236125e-14,-1.27727822e+00)],
+  6                    ["C",(-5.73985844e-13, 1.59017062e-14, 1.21246132e+00)],
+  7                    ["H",(-2.61455155e-13, 1.72747100e+00,-2.34915037e+00)],
+  8                    ["H",(-6.70150000e-14,-1.72747100e+00,-2.34915037e+00)],
+  9                    ["H",( 2.48003679e-13, 1.72747100e+00, 2.28433346e+00)],
+ 10                    ["H",( 5.35635242e-14,-1.72747100e+00, 2.28433346e+00)]],
+ 11             basis="6-31G(d)",unit="Bohr")
+ 12 mf = scf.RHF(mol)
+ 13 mf.kernel()
+ 14 
+ 15 # print(mf.mo_coeff)
+ 16 
+ 17 cubegen.orbital(mol, 'ethylene_HOMO.cube', mf.mo_coeff[:,7]) # 8th orbital
+ 18 cubegen.orbital(mol, 'ethylene_LUMO.cube', mf.mo_coeff[:,8]) # 9th orbital
 ```
-3行目は「cubegen」というツールを使うために必要で、
-18・19行目が実際にcubeファイルを出力する行となります。
+2行目は「cubegen」というツールを使うために必要で、
+17・18行目が実際にcubeファイルを出力する行となります。
 `unit="Bohr"`を付けている（構造最適化の結果がBohr単位で出力されるため）ことと、
 一度エネルギーを計算（すなわち分子軌道係数を得る）していることに注意してください。
 
-18行目の`cubegen.orbital(mol, 'ethylene_HOMO.cube', mf.mo_coeff[:,7])`で、8番目の分子軌道を`ethylene_HOMO.cube`として出力しています。
+17行目の`cubegen.orbital(mol, 'ethylene_HOMO.cube', mf.mo_coeff[:,7])`で、8番目の分子軌道を`ethylene_HOMO.cube`として出力しています。
 Pythonの配列はゼロから始まることに注意してください。
 上記の入力ファイルでPySCFの計算を行うと、そのディレクトリ（フォルダ）に`ethylene_HOMO.cube`と`ethylene_LUMO.cube`というファイルが生成されるはずです。
 ```
