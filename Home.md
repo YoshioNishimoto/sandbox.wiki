@@ -10,7 +10,7 @@ Welcome to the sandbox wiki!
   - [06 開殻系の計算](../wiki/06_open-shell)
   - [07 単参照電子相関理論](../wiki/07_SR_corr)
   - [08 プロパティ計算](../wiki/08_property)
-  - 09 溶媒効果を取り入れた計算
+  - [09 溶媒効果を取り入れた計算](../wiki/09_solvent)
   - 10 励起状態計算
   - 11 多配置SCF計算
   - 12 多参照摂動理論
