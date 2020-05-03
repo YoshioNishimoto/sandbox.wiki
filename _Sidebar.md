@@ -7,3 +7,4 @@
   - [05 分子軌道の可視化](../wiki/05_MO_visualization)
   - [06 開殻系の計算](../wiki/06_open-shell)
   - [07 単参照電子相関理論](../wiki/07_SR_corr)
+  - [08 プロパティ計算](../wiki/08_property)
