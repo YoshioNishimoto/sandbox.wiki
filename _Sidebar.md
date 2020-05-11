@@ -10,3 +10,4 @@
   - [08 プロパティ計算](../wiki/08_property)
   - [09 溶媒効果を取り入れた計算](../wiki/09_solvent)
   - [10 励起状態計算](../wiki/10_excited)
+  - [11 多配置SCF計算](../wiki/11_MCSCF)
