@@ -13,7 +13,7 @@ Welcome to the sandbox wiki!
   - [09 溶媒効果を取り入れた計算](../wiki/09_solvent)
   - [10 励起状態計算](../wiki/10_excited)
   - [11 多配置SCF計算](../wiki/11_MCSCF)
-  - 12 多参照摂動理論
+  - [12 多参照摂動理論](../wiki/12_MRPT)
 
 [page1へのリンク](https://github.com/YoshioNishimoto/sandbox/wiki/page1)
 
