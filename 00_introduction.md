@@ -94,6 +94,8 @@ PySCF内部を変更する、プログラミングという高度なことはし
 
 とは言え、使いやすいもの・気に入ったものを自分で見つけてください。
 私はChemCraft (licensed)とVMDをメインで使っています。
+この「量子化学ハンズオン」では、皆さんは主に[Avogadro](https://avogadro.cc/)を用いていくことになると思います。
+とりあえずこちらをインストールしておきましょう。
 
 基本的には、有償というだけあってGaussViewが最も高性能です。
 多くの計算サーバーには既にインストールされていると思います。
@@ -105,3 +107,14 @@ VMDは割ときれいな構造を書くことができます。
 
 ただ、残念ながらPySCFの出力ファイルを直接読み込んでくれるソフトウェアはないと思います。
 とりあえず分子軌道を可視化する際は、PySCFからmoldenファイルやcubeファイルを出力し、それを可視化ソフトウェアで読み込むことになります。
+
+## PySCFのインストール
+
+基本的にはPySCF公式の[Installation](https://sunqm.github.io/pyscf/install.html) のページを参照していただきたいところですが、英語のページを読み進めるのは厳しい場合もあるかと思いますので、適当に検索してヒットした日本語のページをご紹介しておきます。
+
+- [PySCFを使った水素分子H2の計算例](https://ma.issp.u-tokyo.ac.jp/app-post/1783)
+- [PySCFのインストール方法 (Windows)](http://kagakukome.blog.jp/archives/5569169.html)
+
+また、私は使ったことありませんが、Google Colaboratoryとやらで動かすこともできるようです（[PySCFのインストール方法(Google Colaboratory)](http://kagakukome.blog.jp/archives/5845583.html)）。
+
+インストールが正しくできているかは、次回の[01 一点計算1](https://github.com/YoshioNishimoto/sandbox/wiki/01_sp_input)を参照して実際に計算を行い、計算値が正しく得られるかを確認しましょう。
