@@ -108,9 +108,25 @@ VMDは割ときれいな構造を書くことができます。
 ただ、残念ながらPySCFの出力ファイルを直接読み込んでくれるソフトウェアはないと思います。
 とりあえず分子軌道を可視化する際は、PySCFからmoldenファイルやcubeファイルを出力し、それを可視化ソフトウェアで読み込むことになります。
 
+## Pythonのインストール
+
+早速PySCFのインストールをしたいところですが、PySCFを使うためには[Python](https://www.python.jp/)が使えなければなりません。Pythonを使うためにはいくつか方法があると思いますが、主に三つのうちどちらかでしょう。
+
+- 手元のパソコンに直接Pythonをインストールする
+- 手元のパソコンにLinux（など）をインストールし、その仮想OS上でPythonを使う
+- リモートの計算機でPythonを使う
+
+ここでは上二つのうち、どちらかになると思います。ですが、ここではPySCFを使うことが目的なので、Pythonを使うことができるだけでは不十分となります。Linux上で環境を放逐する方が拡張性や汎用性の高いため、こちらの方が良いと思います。私はMacintoshユーザーではないので分かりませんが、Macintoshの場合は特に何もしなくてもPythonが使えるのでしょうか。
+
+Windowsの場合は、Windows Subsystem for Linux (WSL)という機能を用いると、簡単にLinuxをインストールすることができます。自分で検索するか、例えば適当に検索して出てきた以下のようなページを参考にして、インストールしてみてください。
+
+- [Windows 10 用 Windows Subsystem for Linux のインストール ガイド](https://docs.microsoft.com/ja-jp/windows/wsl/install-win10)
+- [Windows 10でLinuxを使う](https://qiita.com/whim0321/items/093fd3bb2dd287a72fba)
+- [WSLでWindows 10にLinux仮想環境を構築](https://www.pc-koubou.jp/magazine/21475)
+
 ## PySCFのインストール
 
-基本的にはPySCF公式の[Installation](https://sunqm.github.io/pyscf/install.html) のページを参照していただきたいところですが、英語のページを読み進めるのは厳しい場合もあるかと思いますので、適当に検索してヒットした日本語のページをご紹介しておきます。
+基本的にはPySCF公式の[Installation](https://sunqm.github.io/pyscf/install.html) のページを参照していただきたいところですが、英語のページを読み進めるのは厳しい場合もあるかと思いますので、適当に検索してヒットした日本語のページをご紹介しておきます。なお、前節でLinuxをインストールした場合は、PySCFもLinux上にインストールしましょう。
 
 - [PySCFを使った水素分子H2の計算例](https://ma.issp.u-tokyo.ac.jp/app-post/1783)
 - [PySCFのインストール方法 (Windows)](http://kagakukome.blog.jp/archives/5569169.html)
