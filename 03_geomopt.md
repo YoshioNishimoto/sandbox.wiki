@@ -28,7 +28,7 @@ PESの最小値を求めるというのは、前回の演習問題で行いま�
 
 ## 実際の計算
 
-詳しいことは[マニュアル](https://sunqm.github.io/pyscf/geomopt.html)をご参照ください。
+詳しいことは[マニュアル](https://pyscf.org/user/geomopt.html)をご参照ください。
 とりあえず、こんな感じ。
 ```python
   1 from pyscf import gto, scf
@@ -155,7 +155,7 @@ a.u./bohrという単位を使っています。
 13 cycle 1: E = -108.914051975  dE = -108.914  norm(grad) = 0.441422
 ```
 のうち、`norm(grad) = 0.441422`はどのような計算式により計算されているでしょうか。
-- ベンゼン（でも何でも良いですが）の「[MP2](https://sunqm.github.io/pyscf/mp.html)/cc-pVDZ//HF/6-31G(d)」計算をしてみましょう。
+- ベンゼン（でも何でも良いですが）の「[MP2](https://pyscf.org/user/mp.html)/cc-pVDZ//HF/6-31G(d)」計算をしてみましょう。
 ここでは、HF/6-31G(d)の構造最適化を行い、その構造を用いてMP2/cc-pVDZによる一点計算をするという意味です。
 ご参考のために、H<sub>2</sub>のMP2/cc-pVDZ//HF/6-31G(d)は、`E(MP2) = -1.15478598152265  E_corr = -0.0262803424848388`となりました。
 - *cis*-1,3-butadieneと*trans*-1,3-butadieneを任意の計算レベル（手法や基底関数を自由に決めて良い）で構造最適化を行い、どちらが何kcal/mol安定か調べてみましょう。
