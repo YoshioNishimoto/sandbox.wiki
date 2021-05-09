@@ -126,7 +126,7 @@ Windowsの場合は、Windows Subsystem for Linux (WSL)という機能を用い�
 
 ## PySCFのインストール
 
-基本的にはPySCF公式の[Installation](https://sunqm.github.io/pyscf/install.html) のページを参照していただきたいところですが、英語のページを読み進めるのは厳しい場合もあるかと思いますので、適当に検索してヒットした日本語のページをご紹介しておきます。なお、前節でLinuxをインストールした場合は、PySCFもLinux上にインストールしましょう。
+基本的にはPySCF公式の[Installation](https://pyscf.org/install.html) のページを参照していただきたいところですが、英語のページを読み進めるのは厳しい場合もあるかと思いますので、適当に検索してヒットした日本語のページをご紹介しておきます。なお、前節でLinuxをインストールした場合は、PySCFもLinux上にインストールしましょう。
 
 - [PySCFを使った水素分子H2の計算例](https://ma.issp.u-tokyo.ac.jp/app-post/1783)
 - [PySCFのインストール方法 (Windows)](http://kagakukome.blog.jp/archives/5569169.html)
