@@ -12,7 +12,7 @@ equation-of-motion coupled-cluster (EOM-CC)を使ってみます。
 
 ## TD-DFT計算
 
-[TD-DFT計算](https://sunqm.github.io/pyscf/tddft.html)は、configuration interaction singles (CIS)計算と類似の点が多いです。
+[TD-DFT計算](https://pyscf.org/user/tddft.html)は、configuration interaction singles (CIS)計算と類似の点が多いです。
 とは言え、最近はTD-DFTはCISの計算コストとほとんど同じで、なおかつTD-DFTの方が精度が良いため、
 CISが用いられることは少ないです（個人の感想です）。
 なので、とりあえずはTD-DFTが扱えれば励起状態計算のとっかかりとなるでしょう。
@@ -111,7 +111,7 @@ ethyleneのような小さな分子であればともかく、大きな分子で
 
 ## EOM-CC計算
 
-同じ分子を使って[EOM-CCの計算](https://sunqm.github.io/pyscf/cc.html)をしてみます。
+同じ分子を使って[EOM-CCの計算](https://pyscf.org/user/cc.html)をしてみます。
 より具体的にはEOM-CCSDと呼ばれる手法で、Hartree--Fockをベースとして一電子・二電子の励起電子配置のみを考えています。
 名前の通り、精度的にはCCSDレベルとなります。
 
