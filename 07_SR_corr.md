@@ -84,7 +84,7 @@ truncated CI（full CI以外のCI。truncatedは励起電子配置の打ち切�
 
 まずはCISDの計算から行います。
 入力ファイルの作成はいろいろ方法がありますが、
-とりあえず[マニュアル](https://sunqm.github.io/pyscf/ci.html)のとおりの計算をしてみます。
+とりあえず[マニュアル](https://pyscf.org/user/ci.html)のとおりの計算をしてみます。
 ```python
   1 import pyscf
   2 mol = pyscf.M(atom = 'H 0 0 0; F 0 0 1.1',basis = 'ccpvdz',verbose=4)
@@ -260,7 +260,7 @@ CI/CCでは励起強度(?; t-amplitude)を繰り返し計算により得るの�
 急激に計算時間が増大していきます。
 一方で、DFTは汎関数にもよりますが、それほど急激に計算コストが増大しません。
 
-波動関数理論の計算で一つ時間がかかるのは二電子積分のAO->MO変換で、これは5乗のスケーリング（系のサイズが2倍になると、計算時間は32 (=2<sup>5</sup>倍になる）これは[density fitting](https://sunqm.github.io/pyscf/df.html)を用いることで計算時間を減らせます。
+波動関数理論の計算で一つ時間がかかるのは二電子積分のAO->MO変換で、これは5乗のスケーリング（系のサイズが2倍になると、計算時間は32 (=2<sup>5</sup>倍になる）これは[density fitting](https://pyscf.org/user/df.html)を用いることで計算時間を減らせます。
 取り上げるかは分かりません。
 また、対称性を用いることにより様々な計算を省略できるのですが、これも取り上げるかは分かりません。
 
