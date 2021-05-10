@@ -1,7 +1,7 @@
 # 分子軌道の可視化
 
 分子軌道の可視化を行います。
-マニュアルとしては、[こちら](https://sunqm.github.io/pyscf/tools.html)をご参照ください。
+~マニュアルとしては、[こちら](https://sunqm.github.io/pyscf/tools.html)をご参照ください。~（リンクが見つからなくなりました）
 [一点計算](01_sp_input)のところでご紹介したとおり、分子軌道（ ![f1]）は基底関数（原子軌道）（![f2]）の線形結合により表されます。
 
 ![f3] (Szabo: 式(3.133))
@@ -10,8 +10,8 @@
 今回可視化するのは分子軌道（ ![f1]）のことです。
 原子軌道と混同しないでください。
 また、ここでは直交した分子軌道（canonical molecular orbitalとも呼ばれる）を可視化します。
-他にも[局在軌道](https://sunqm.github.io/pyscf/lo.html)（localized orbital）を可視化することも可能です。
-機会があれば書きます。
+他にも[局在軌道](https://pyscf.org/user/lo.html)（localized orbital）を可視化することも可能です。
+[後の回](08_property)でやります。
 
 とりあえず、ここではethylene (C<sub>2</sub>H<sub>4</sub>)の最高占有軌道(HOMO; highest occupied molecular orbital)と最低非占有軌道(LUMO; lowest unoccupied molecular orbital)の分子軌道（下図参照）を描いてみます。
 なお、ここで描きたい軌道は、実際には必ずしもHOMO/LUMOであるかは自明ではありません（6-31G(d)の場合はたまたま？そうなります）。
@@ -31,6 +31,12 @@ LUMO: <img src="https://pbs.twimg.com/media/EV5IEVPVcAAc2ag.png" width="128">
 ソフトウェアによってはデフォルトでCartesianな基底関数（d軌道に6つの軌道を用いる）を用いる場合があります。
 同じ計算をしているつもりでも、別のソフトウェアを用いると結果がわずかに変わってしまうので、注意してください。
 バグっているわけではなく、ソフトウェアの性格と計算の詳細を理解して計算を行う必要があるということです。
+
+PySCFを用いた分子軌道の可視化は二通りあります。
+最初にcubeファイルを直接生成するという方法をご紹介しますが、
+おそらく二つ目のMOLDENファイルを生成するという方法の方が楽です。
+
+## 方法１: cubeファイルによる可視化
 
 分子軌道を可視化するには、まず描きたい分子軌道の番号を知る必要があります。
 今回の場合、ethyleneの電子数は16とわかるので、HOMOは8番目の分子軌道、LUMOは9番目の分子軌道となります。
@@ -62,7 +68,7 @@ LUMO: <img src="https://pbs.twimg.com/media/EV5IEVPVcAAc2ag.png" width="128">
 2行目は「cubegen」というツールを使うために必要で、
 17・18行目が実際にcubeファイルを出力する行となります。
 `unit="Bohr"`を付けている（構造最適化の結果がBohr単位で出力されるため）ことと、
-一度エネルギーを計算（すなわち分子軌道係数を得る）していることに注意してください。
+12行目で一度エネルギーを計算（すなわち分子軌道係数を得る）していることに注意してください。
 
 17行目の`cubegen.orbital(mol, 'ethylene_HOMO.cube', mf.mo_coeff[:,7])`で、8番目の分子軌道を`ethylene_HOMO.cube`として出力しています。
 Pythonの配列はゼロから始まることに注意してください。
@@ -76,9 +82,9 @@ from pyscf import gto, scf
 ethylene_HOMO.cube  ethylene_LUMO.cube  MO.out  MO.py
 ```
 
-この新しく作成されたcubeファイルを、可視化ソフトウェアに読み込ませることにより、分子軌道を見ることができます。
+この新しく作成されたcubeファイルを可視化ソフトウェアに読み込ませることにより、分子軌道を見ることができます。
 実際の可視化の方法は･･･ソフトウェアにより違います。
-大抵はマニュアル（おそらく英語）やQ&Aに書いてあると思うので、調べてください。
+大抵はマニュアルやQ&Aに書いてあると思うので調べてください。
 
 ここでは`cubegen.orbital`を用いて分子軌道のcubeファイルを出力しました。
 一方で、例えば`cubegen.density(mol, 'ethylene.cube', mf.make_rdm1())`を用いると電子密度を出力することができます。
@@ -87,12 +93,14 @@ ethylene_HOMO.cube  ethylene_LUMO.cube  MO.out  MO.py
 時間があれば、そのあたりも試してみてください。
 
 ここではπ軌道とπ*軌道を見つける作業を行いました。
-いつになるかは分かりませんが、今後multiconfiguration SCF（あるいはcomplete active space SCF）といった計算を行う際に、これらの軌道を見つけて（軌道の順番を変えて）から計算を行うという作業が必要になります。
+いつになるかは分かりませんが、今後[multiconfiguration SCF](11_MCSCF)（あるいはcomplete active space SCF）といった計算を行う際に、これらの軌道を見つけて（軌道の順番を変えて）から計算を行うという作業が必要になります。
 今回はその準備を兼ねています。
+
+## 方法２: MOLDENファイルによる可視化
 
 量子化学計算ソフトウェアと可視化ソフトウェアの組み合わせによっては、
 わざわざcubeファイルを作成することなく、出力ファイルを可視化ソフトウェアに読み込ませるだけで軌道を可視化させられます。
-PySCFでも、[マニュアル](https://sunqm.github.io/pyscf/tools.html)に書いてあるとおりMOLDEN用のファイルを作成するとできます。
+PySCFでも、~[マニュアル](https://sunqm.github.io/pyscf/tools.html)に書いてあるとおり~MOLDEN用のファイルを作成するとできます。
 ```pyscf
   1 from pyscf import gto, scf
   2 from pyscf.tools import molden
@@ -114,7 +122,7 @@ PySCFでも、[マニュアル](https://sunqm.github.io/pyscf/tools.html)に書�
 ```
 2行目でmoldenを出力する関数を読み込んでいます。
 15から17行目で「C2H4mo.molden」というものを出力してくれます。
-これを[MOLDEN](http://cheminf.cmbi.ru.nl/molden/)やAvogadroで読み込み、可視化することができます（ZoomでK先生が実演してくれました）。
+これを[MOLDEN](http://cheminf.cmbi.ru.nl/molden/)や[Avogadro](https://avogadro.cc/)で読み込み、可視化することができます（ZoomでK先生が実演してくれました）。
 
 ## 演習問題
 
