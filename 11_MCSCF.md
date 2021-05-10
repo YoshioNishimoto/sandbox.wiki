@@ -1,6 +1,6 @@
 # 多配置SCF計算
 
-[多配置（multi(-)configuration(al)）SCF（MCSCF）計算](https://sunqm.github.io/pyscf/mcscf.html)をやります。
+[多配置（multi(-)configuration(al)）SCF（MCSCF）計算](https://pyscf.org/user/mcscf.html)をやります。
 これまでの手法は、単一のスレーター行列式を使ってのSCF計算、
 あるいはその結果を用いた電子相関のみを取り扱ってきました。
 MCSCFでは、複数のスレーター行列式を用います。
@@ -30,7 +30,7 @@ SCF計算が収束しなかったりします。
 ここでは、CASSCFのみを取り扱います。
 部分空間とは言えfull CI計算をするので、電子と分子軌道の数が増えると計算コストが急激に増加します。
 目安としては、(12e,12o)以上は結構時間がかかります。
-これを解決する方法として[DMRG](https://sunqm.github.io/pyscf/dmrgscf.html)というのがありますがここでは使いません。
+これを解決する方法として[DMRG](https://pyscf.org/user/dmrgscf.html)というのがありますがここでは使いません。
 
 では「どう活性空間を選べば良いか」ですが、よくわかりません。分子により異なります。
 「多配置性が出そうな分子軌道」や「計算したい物性に関係する分子軌道」を選ぶというのが答えになると思います。
