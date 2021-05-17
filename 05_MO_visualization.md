@@ -13,9 +13,9 @@
 他にも[局在軌道](https://pyscf.org/user/lo.html)（localized orbital）を可視化することも可能です。
 [後の回](08_property)でやります。
 
-とりあえず、ここではethylene (C<sub>2</sub>H<sub>4</sub>)の最高占有軌道(HOMO; highest occupied molecular orbital)と最低非占有軌道(LUMO; lowest unoccupied molecular orbital)の分子軌道（下図参照）を描いてみます。
-なお、ここで描きたい軌道は、実際には必ずしもHOMO/LUMOであるかは自明ではありません（6-31G(d)の場合はたまたま？そうなります）。
-もう少し正確に描きたい軌道を表現すると、「π軌道とπ*軌道を描きたい」となります。
+とりあえず、ここではethylene (C<sub>2</sub>H<sub>4</sub>)のπ軌道とπ\*軌道、すなわち最高占有軌道(HOMO; highest occupied molecular orbital)と最低非占有軌道(LUMO; lowest unoccupied molecular orbital)の分子軌道（下図参照）を描いてみます。
+なお、ここで描きたい軌道が必ずしもHOMOとLUMOに対応するかは自明ではありません。
+6-31G(d)の場合は偶然にもHOMOとLUMOがそれぞれπ軌道とπ\*軌道に対応します。
 可視化ソフトウェア（[VMD](https://www.ks.uiuc.edu/Research/vmd/)や[Avogadro](https://avogadro.cc/)など）はインストール済みとします。
 私は[Chemcraft](https://www.chemcraftprog.com/)を用いています。
 
@@ -73,6 +73,7 @@ PySCFを用いた分子軌道の可視化は二通りあります。
 17行目の`cubegen.orbital(mol, 'ethylene_HOMO.cube', mf.mo_coeff[:,7])`で、8番目の分子軌道を`ethylene_HOMO.cube`として出力しています。
 Pythonの配列はゼロから始まることに注意してください。
 上記の入力ファイルでPySCFの計算を行うと、そのディレクトリ（フォルダ）に`ethylene_HOMO.cube`と`ethylene_LUMO.cube`というファイルが生成されるはずです。
+
 ```
 [nisimoto@yn1 aaa]$ cat MO.py 
 from pyscf import gto, scf
@@ -87,12 +88,12 @@ ethylene_HOMO.cube  ethylene_LUMO.cube  MO.out  MO.py
 大抵はマニュアルやQ&Aに書いてあると思うので調べてください。
 
 ここでは`cubegen.orbital`を用いて分子軌道のcubeファイルを出力しました。
-一方で、例えば`cubegen.density(mol, 'ethylene.cube', mf.make_rdm1())`を用いると電子密度を出力することができます。
+他にも例えば`cubegen.density(mol, 'ethylene.cube', mf.make_rdm1())`を用いると電子密度を出力することができます。
 `density`の部分を`mep`に変更すると、分子の静電ポテンシャルを出力できるとのことです。
 他にも、スピン密度を出力してみたいところですが･･･おそらくα軌道とβ軌道それぞれの電子密度を計算して、その差を計算するスクリプトを書く必要があると思われます。
 時間があれば、そのあたりも試してみてください。
 
-ここではπ軌道とπ*軌道を見つける作業を行いました。
+ここではπ軌道とπ\*軌道を見つける作業を行いました。
 いつになるかは分かりませんが、今後[multiconfiguration SCF](11_MCSCF)（あるいはcomplete active space SCF）といった計算を行う際に、これらの軌道を見つけて（軌道の順番を変えて）から計算を行うという作業が必要になります。
 今回はその準備を兼ねています。
 
@@ -101,6 +102,7 @@ ethylene_HOMO.cube  ethylene_LUMO.cube  MO.out  MO.py
 量子化学計算ソフトウェアと可視化ソフトウェアの組み合わせによっては、
 わざわざcubeファイルを作成することなく、出力ファイルを可視化ソフトウェアに読み込ませるだけで軌道を可視化させられます。
 PySCFでも、~[マニュアル](https://sunqm.github.io/pyscf/tools.html)に書いてあるとおり~MOLDEN用のファイルを作成するとできます。
+
 ```pyscf
   1 from pyscf import gto, scf
   2 from pyscf.tools import molden
@@ -120,20 +122,28 @@ PySCFでも、~[マニュアル](https://sunqm.github.io/pyscf/tools.html)に書
  16   molden.header(mol, f1)
  17   molden.orbital_coeff(mol, f1, mf.mo_coeff, ene=mf.mo_energy, occ=mf.mo_occ)
 ```
+
 2行目でmoldenを出力する関数を読み込んでいます。
 15から17行目で「C2H4mo.molden」というものを出力してくれます。
-これを[MOLDEN](http://cheminf.cmbi.ru.nl/molden/)や[Avogadro](https://avogadro.cc/)で読み込み、可視化することができます（ZoomでK先生が実演してくれました）。
+17行目の`ene=mf.mo_energy`は分子軌道の軌道エネルギー、`occ=mf.mo_occ`は軌道の電子占有数（占有軌道が2.0で非占有軌道が0.0）を意味しています。
+こうして出力した「C2H4mo.molden」というファイルを[MOLDEN](http://cheminf.cmbi.ru.nl/molden/)や[Avogadro](https://avogadro.cc/)などの可視化ソフトウェアで読み込むと、可視化することができます（ZoomでK先生が実演してくれました）。
+
+こちらの方法では、可視化ソフトウェアを操作するだけで別の分子軌道を見ることができます。
+一方最初にご紹介した方法では、PySCFでcubeファイルを生成してから可視化ソフトウェアに読み込ませて可視化します。
+どちらが使いやすいかは人によりますし、いろいろ考え方があるので何とも言えませんが、
+見つけたい軌道がどのエネルギー準位にあるか分からない場合は、こちらのMOLDENファイルを経由した方が便利と思います。
 
 ## 演習問題
 
-- 同じく、cc-pVDZとaug-cc-pVDZという基底関数を用いて、それぞれethyleneのπ軌道とπ*軌道をプロットしてみましょう。
+- 同じく、cc-pVDZとaug-cc-pVDZという基底関数を用いて、それぞれethyleneのπ軌道とπ\*軌道をプロットしてみましょう。
 cc-pVDZを用いた場合には、先ほどと同じように8番目と9番目の軌道で良いかもしれません。
-一方、aug-cc-pVDZの場合は、どのあたりまで軌道をチェックする必要があるでしょうか。
+一方でaug-cc-pVDZの場合は8番目と9番目に対応するかは分かりません。
+どのあたりまで軌道をチェックする必要があるでしょうか。
 この"aug-" (= augmentation)はdiffuse関数と呼ばれています。
 ガウス関数の指数部分が小さい関数（空間的には大きな関数）のことで、
 通常は電気陰性度が高い元素に対して用いる傾向が高いです。
-- 同様に、HF/6-31G(d)かHF/cc-pVDZレベルで1,3-butadiene (C<sub>4</sub>H<sub>6</sub>)と1,3,5-hexatriene (C<sub>6</sub>H<sub>8</sub>)のπ軌道とπ*軌道をプロットしてみましょう。
-すべてE体？（ジグザグ）で良いです。
+- 同様に、HF/6-31G(d)かHF/cc-pVDZレベルで1,3-butadiene (C<sub>4</sub>H<sub>6</sub>)と1,3,5-hexatriene (C<sub>6</sub>H<sub>8</sub>)のπ軌道とπ\*軌道をプロットしてみましょう。
+すべてE体？（trans体？ジグザグ？）で良いです。
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_i
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\chi_\mu
