@@ -146,3 +146,4 @@ pip install pyscf
 ```
 
 インストールが正しくできているかは、次回の[01 一点計算1](https://github.com/YoshioNishimoto/sandbox/wiki/01_sp_input)を参照して実際に計算を行い、計算値が正しく得られるかを確認しましょう。
+環境によっては`python`コマンドではなく`python3`コマンドを用いる必要があるので注意してください。
