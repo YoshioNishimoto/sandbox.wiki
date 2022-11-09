@@ -85,7 +85,7 @@ ethylene_HOMO.cube  ethylene_LUMO.cube  MO.out  MO.py
 
 この新しく作成されたcubeファイルを可視化ソフトウェアに読み込ませることにより、分子軌道を見ることができます。
 実際の可視化の方法は･･･ソフトウェアにより違います。
-大抵はマニュアルやQ&Aに書いてあると思うので調べてください。
+大抵はマニュアルやQ&Aに書いてあると思うので調べて実践してみてください。
 
 ここでは`cubegen.orbital`を用いて分子軌道のcubeファイルを出力しました。
 他にも例えば`cubegen.density(mol, 'ethylene.cube', mf.make_rdm1())`を用いると電子密度を出力することができます。
@@ -126,7 +126,7 @@ PySCFでも、~[マニュアル](https://sunqm.github.io/pyscf/tools.html)に書
 2行目でmoldenを出力する関数を読み込んでいます。
 15から17行目で「C2H4mo.molden」というものを出力してくれます。
 17行目の`ene=mf.mo_energy`は分子軌道の軌道エネルギー、`occ=mf.mo_occ`は軌道の電子占有数（占有軌道が2.0で非占有軌道が0.0）を意味しています。
-こうして出力した「C2H4mo.molden」というファイルを[MOLDEN](http://cheminf.cmbi.ru.nl/molden/)や[Avogadro](https://avogadro.cc/)などの可視化ソフトウェアで読み込むと、可視化することができます（ZoomでK先生が実演してくれました）。
+こうして出力した「C2H4mo.molden」というファイルを[MOLDEN](http://cheminf.cmbi.ru.nl/molden/)や[Avogadro](https://avogadro.cc/)などの可視化ソフトウェアで読み込むと、可視化することができます。
 
 こちらの方法では、可視化ソフトウェアを操作するだけで別の分子軌道を見ることができます。
 一方最初にご紹介した方法では、PySCFでcubeファイルを生成してから可視化ソフトウェアに読み込ませて可視化します。
@@ -144,6 +144,7 @@ cc-pVDZを用いた場合には、先ほどと同じように8番目と9番目�
 通常は電気陰性度が高い元素に対して用いる傾向が高いです。
 - 同様に、HF/6-31G(d)かHF/cc-pVDZレベルで1,3-butadiene (C<sub>4</sub>H<sub>6</sub>)と1,3,5-hexatriene (C<sub>6</sub>H<sub>8</sub>)のπ軌道とπ\*軌道をプロットしてみましょう。
 すべてE体？（trans体？ジグザグ？）で良いです。
+- Re<sub>2</sub>Cl<sub>8</sub><sup>2-</sup>のδ結合を発見できるか試してみましょう。基底関数は、とりあえずLanL2DZとかが良いと思います。
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_i
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\chi_\mu
